@@ -71,7 +71,7 @@ This is a local development app with **no authentication, authorization, encrypt
 
 ## Documents and assistant
 
-Text, Markdown, CSV and HTML are decoded as UTF-8. MarkItDown converts PDF, DOCX, PPTX and XLSX; scanned PDFs may need OCR. Converted text is capped at one million characters. Search matches query words in paragraphs and campaign names, and references document filename and paragraph number; it is not semantic search. **Ask Aegis is deterministic retrieval, not an LLM or autonomous AI agent.** It returns aggregate metrics, rule flags and matching source passages; it cannot determine causes or reliably answer general questions. No external AI API is called.
+Text, Markdown, CSV and HTML are decoded as UTF-8. DOCX text is extracted with python-docx; MarkItDown converts PDF, PPTX and XLSX. Scanned PDFs may need OCR. Converted text is capped at one million characters. Search matches query words in paragraphs and campaign names, and references document filename and paragraph number; it is not semantic search. **Ask Aegis is deterministic retrieval, not an LLM or autonomous AI agent.** It returns aggregate metrics, rule flags and matching source passages; it cannot determine causes or reliably answer general questions. No external AI API is called.
 
 ## Validation and limitations
 
