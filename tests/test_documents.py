@@ -15,6 +15,13 @@ def test_docx_conversion():
     stream=io.BytesIO(); doc=Document(); doc.add_paragraph('Aegis document conversion marker'); doc.save(stream)
     assert 'Aegis document conversion marker' in documents.convert('report.docx',stream.getvalue())
 
+def test_docx_table_conversion():
+    stream=io.BytesIO(); doc=Document(); table=doc.add_table(rows=1, cols=2)
+    table.cell(0,0).text='Campaign'; table.cell(0,1).text='QA passed'
+    doc.save(stream)
+    converted=documents.convert('report.docx',stream.getvalue())
+    assert 'Campaign' in converted and 'QA passed' in converted
+
 def test_pptx_conversion():
     stream=io.BytesIO(); deck=Presentation(); slide=deck.slides.add_slide(deck.slide_layouts[1]); slide.shapes.title.text='Aegis slide marker'; deck.save(stream)
     assert 'Aegis slide marker' in documents.convert('deck.pptx',stream.getvalue())
