@@ -19,11 +19,11 @@ def _convert_docx(data):
     parts = [paragraph.text for paragraph in document.paragraphs if paragraph.text.strip()]
     for table in document.tables:
         for row in table.rows:
-            cells = [cell.text.strip().replace('\\n', ' / ') for cell in row.cells]
+            cells = [cell.text.strip().replace('\n', ' / ') for cell in row.cells]
             if any(cells):
                 parts.append(' | '.join(cells))
 
-    text = '\\n'.join(parts)
+    text = '\n'.join(parts)
     if not text.strip():
         raise ValueError('No text extracted from DOCX file.')
     return text[:1000000]
